@@ -50,10 +50,14 @@ repo's GitHub Actions secrets, not in a committed `.env`.
 
 **Project:** `kqcxwykhhwlodsbpbqnt` ("MBT Project Pipeline", region
 ap-south-1) — shared with the sister Pipeline app. This is the only
-correct project. There is an old, no-longer-used standalone project
-(`xlmdhyejlegdcnkqevkz`) that sometimes appears when tooling
-auto-connects to Supabase — **always verify the project ref before
-running any query or migration against it.**
+correct project. An old, no-longer-used standalone project
+(`xlmdhyejlegdcnkqevkz`) that used to cause mix-ups has since been
+deleted (Aug 2026) — it can't be accidentally connected to anymore. The
+same Supabase org also has an unrelated project, `mdfcxxmhvsujqlavhumn`
+("MBT Polaris ERP", ap-southeast-1, created Aug 2026) — nothing to do
+with this app. **Always verify the project ref before running any query
+or migration** (`list_projects`), since tooling has repeatedly
+auto-connected to the wrong project in this org before.
 
 **`supabase/schema.sql` and `supabase/migrations/002-004` are stale and
 do not reflect the live schema.** They predate the shared-Pipeline
