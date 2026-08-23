@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   Calendar,
   Building2,
-  FileText,
   Archive,
   ClipboardCheck,
   CheckCircle2,
@@ -17,6 +16,7 @@ import {
   X
 } from 'lucide-react'
 import { ROLES } from '../utils/roles'
+import { MBTLogo } from './MBTLogo'
 import { RonAppsLogo } from './RonAppsLogo'
 import { AboutModal } from './AboutModal'
 
@@ -108,9 +108,7 @@ export const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
       >
         <div className="p-6 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-              <FileText size={18} className="text-white" />
-            </div>
+            <MBTLogo size={32} />
             <span className="text-lg font-bold text-gray-900">MBT Sales</span>
           </div>
           <button

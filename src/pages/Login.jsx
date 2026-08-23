@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { FileText, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { MBTLogo } from '../components/MBTLogo'
+import { Eye, EyeOff, AlertCircle } from 'lucide-react'
 
 export const Login = () => {
   const [email, setEmail] = useState('')
@@ -37,9 +38,7 @@ export const Login = () => {
           className={`bg-white rounded-xl shadow-[0_20px_60px_-15px_rgba(37,99,235,0.25)] p-8 transition-all duration-200 ease-out-strong ${mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
         >
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <FileText size={32} className="text-white" />
-            </div>
+            <MBTLogo size={64} className="mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-gray-900">MBT Sales Operations</h1>
             <p className="text-gray-500 mt-1">Account Management System</p>
           </div>
