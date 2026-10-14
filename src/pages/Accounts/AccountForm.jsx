@@ -237,10 +237,12 @@ export const AccountForm = () => {
 
     setSaving(true)
     try {
-      const payload = {
-        ...formData,
-        created_by: user.id,
-      }
+      // normalized_name is a database-generated column and cannot be written to;
+      // sending it made every edit fail. Also never overwrite id/created_at/created_by on edit.
+      const { normalized_name, id: _id, created_at, updated_at, ...editable } = formData
+      const payload = isEdit
+        ? editable
+        : { ...editable, created_by: user.id }
 
       if (isEdit) {
         const { error } = await supabase
