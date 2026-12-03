@@ -18,7 +18,6 @@ import {
 import { ROLES } from '../utils/roles'
 import { MBTLogo } from './MBTLogo'
 import { RonAppsLogo } from './RonAppsLogo'
-import { AboutModal } from './AboutModal'
 
 const PIPELINE_APP_URL = 'https://mbt-pipeline.netlify.app/'
 
@@ -36,7 +35,6 @@ export const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
   const location = useLocation()
   const [pendingFCRs, setPendingFCRs] = useState(0)
   const [pendingItineraries, setPendingItineraries] = useState(0)
-  const [aboutOpen, setAboutOpen] = useState(false)
 
   useEffect(() => {
     if (!APPROVER_ROLES.includes(role)) return
@@ -169,18 +167,23 @@ export const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
             </p>
           </div>
 
-          <button
-            onClick={() => setAboutOpen(true)}
+          {/* Links to the public RonApps site (new tab so the user's session
+              here is kept), matching the RonApps badge in the Pipeline app.
+              Replaces the old in-app About modal. */}
+          <a
+            href="https://ronaldacedillo-coder.github.io/ronapps/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Visit RonApps"
             className="w-full flex items-center gap-2 px-1 py-1 rounded-lg text-xs text-gray-400 hover:text-gray-600 transition-colors"
           >
             <RonAppsLogo size={18} />
             <span>Built by RonApps</span>
-            <span className="ml-auto underline">About</span>
-          </button>
+            <span className="ml-auto underline">Visit</span>
+          </a>
         </div>
       </aside>
 
-      {aboutOpen && <AboutModal onClose={() => setAboutOpen(false)} />}
     </>
   )
 }
