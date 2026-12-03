@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Navbar } from './Navbar'
+import { RonAppsFloatingBadge } from './RonAppsFloatingBadge'
 
 export const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -23,6 +24,7 @@ export const Layout = () => {
           <Outlet />
         </main>
       </div>
+      <RonAppsFloatingBadge />
     </div>
   )
 }

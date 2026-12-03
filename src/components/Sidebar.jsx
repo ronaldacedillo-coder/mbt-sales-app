@@ -17,7 +17,6 @@ import {
 } from 'lucide-react'
 import { ROLES } from '../utils/roles'
 import { MBTLogo } from './MBTLogo'
-import { RonAppsLogo } from './RonAppsLogo'
 
 const PIPELINE_APP_URL = 'https://mbt-pipeline.netlify.app/'
 
@@ -159,7 +158,7 @@ export const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
           })}
         </nav>
 
-        <div className="p-4 border-t border-gray-200 space-y-3">
+        <div className="p-4 border-t border-gray-200">
           <div className="bg-gray-50 rounded-lg p-3">
             <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Team</p>
             <p className="text-sm font-semibold text-gray-900 mt-1">
@@ -167,20 +166,6 @@ export const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
             </p>
           </div>
 
-          {/* Links to the public RonApps site (new tab so the user's session
-              here is kept), matching the RonApps badge in the Pipeline app.
-              Replaces the old in-app About modal. */}
-          <a
-            href="https://ronaldacedillo-coder.github.io/ronapps/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Visit RonApps"
-            className="w-full flex items-center gap-2 px-1 py-1 rounded-lg text-xs text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <RonAppsLogo size={18} />
-            <span>Built by RonApps</span>
-            <span className="ml-auto underline">Visit</span>
-          </a>
         </div>
       </aside>
 
